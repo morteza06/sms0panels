@@ -1,0 +1,72 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+  <defs>
+    <style>
+      :root {
+        --primary: #6366F1;
+        --secondary: #10B981;
+        --accent: #F43F5E;
+        --line-color: rgba(99, 102, 241, 0.2);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #818CF8;
+          --secondary: #34D399;
+          --accent: #FB7185;
+          --line-color: rgba(129, 140, 248, 0.3);
+        }
+      }
+
+      .node { animation: pulseNode 4s infinite ease-in-out; }
+      .line-anim { 
+        stroke-dasharray: 100; 
+        animation: dash 10s linear infinite; 
+      }
+      .floating-icon { animation: floatIcon 5s infinite ease-in-out; }
+
+      @keyframes pulseNode {
+        0%, 100% { r: 4; opacity: 0.5; }
+        50% { r: 7; opacity: 1; }
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -200; }
+      }
+      @keyframes floatIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+      }
+    </style>
+
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:var(--primary)" />
+      <stop offset="100%" style="stop-color:var(--secondary)" />
+    </linearGradient>
+  </defs>
+
+  <g stroke="var(--line-color)" stroke-width="1.5">
+    <path class="line-anim" d="M100,100 L300,50 L500,150 L400,300 L150,350 Z" fill="none" />
+    <line x1="100" y1="100" x2="500" y2="150" />
+    <line x1="300" y1="50" x2="400" y2="300" />
+    <line x1="150" y1="350" x2="500" y2="150" />
+  </g>
+
+  <circle class="node" cx="100" cy="100" r="5" fill="var(--primary)" />
+  <circle class="node" cx="300" cy="50" r="5" fill="var(--secondary)" style="animation-delay: 1s;" />
+  <circle class="node" cx="500" cy="150" r="5" fill="var(--accent)" style="animation-delay: 2s;" />
+  <circle class="node" cx="400" cy="300" r="5" fill="var(--primary)" style="animation-delay: 0.5s;" />
+  <circle class="node" cx="150" cy="350" r="5" fill="var(--secondary)" style="animation-delay: 1.5s;" />
+
+  <g class="floating-icon">
+    <rect x="260" y="160" width="80" height="80" rx="20" fill="url(#nodeGrad)" opacity="0.9" />
+    <path d="M285,195 L315,195 L315,215 L305,215 L295,225 L295,215 L285,215 Z" fill="white" />
+    
+    <circle cx="300" cy="200" r="50" fill="none" stroke="var(--primary)" stroke-width="1" opacity="0.3">
+      <animate attributeName="r" from="50" to="80" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" from="0.3" to="0" dur="3s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <circle cx="450" cy="80" r="3" fill="var(--accent)" opacity="0.6" class="node" />
+  <circle cx="180" cy="120" r="2" fill="var(--secondary)" opacity="0.6" />
+  <circle cx="380" cy="350" r="4" fill="var(--primary)" opacity="0.4" class="node" />
+</svg>

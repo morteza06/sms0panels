@@ -1,0 +1,78 @@
+<svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+  <defs>
+    <style>
+      :root {
+        --dash-bg: #F8FAFC;
+        --dash-accent: #6366F1; /* بنفش نیلی */
+        --dash-success: #22C55E; /* سبز */
+        --dash-card: #FFFFFF;
+        --dash-text: #94A3B8;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --dash-bg: #1E293B;
+          --dash-accent: #818CF8;
+          --dash-success: #4ADE80;
+          --dash-card: #334155;
+          --dash-text: #64748B;
+        }
+      }
+
+      .slide-in {
+        animation: slideIn 1s ease-out forwards;
+        opacity: 0;
+      }
+      @keyframes slideIn {
+        from { transform: translateX(20px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+
+      .pulse-soft {
+        animation: pulseSoft 3s infinite;
+      }
+      @keyframes pulseSoft {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+    </style>
+  </defs>
+
+  <rect x="50" y="40" width="500" height="340" rx="15" fill="var(--dash-bg)" stroke="var(--dash-text)" stroke-width="0.5" />
+  
+  <rect x="50" y="40" width="500" height="40" rx="15" fill="var(--dash-accent)" opacity="0.1" />
+  <circle cx="80" cy="60" r="5" fill="#EF4444" /> <circle cx="100" cy="60" r="5" fill="#F59E0B" />
+  <circle cx="120" cy="60" r="5" fill="#10B981" />
+
+  <rect x="65" y="95" width="100" height="20" rx="5" fill="var(--dash-accent)" opacity="0.8" class="slide-in" style="animation-delay: 0.1s;" />
+  <rect x="65" y="125" width="80" height="10" rx="5" fill="var(--dash-text)" opacity="0.3" class="slide-in" style="animation-delay: 0.2s;" />
+  <rect x="65" y="145" width="80" height="10" rx="5" fill="var(--dash-text)" opacity="0.3" class="slide-in" style="animation-delay: 0.3s;" />
+  <rect x="65" y="165" width="80" height="10" rx="5" fill="var(--dash-text)" opacity="0.3" class="slide-in" style="animation-delay: 0.4s;" />
+
+  <g class="slide-in" style="animation-delay: 0.5s;">
+    <rect x="180" y="95" width="165" height="80" rx="10" fill="var(--dash-card)" />
+    <text x="195" y="120" font-family="Arial" font-size="12" fill="var(--dash-text)">ارسال شده</text>
+    <text x="195" y="155" font-family="Arial" font-weight="bold" font-size="24" fill="var(--dash-accent)">+۱۲,۵۰۰</text>
+  </g>
+
+  <g class="slide-in" style="animation-delay: 0.6s;">
+    <rect x="360" y="95" width="165" height="80" rx="10" fill="var(--dash-card)" />
+    <text x="375" y="120" font-family="Arial" font-size="12" fill="var(--dash-text)">تحویل موفق</text>
+    <text x="375" y="155" font-family="Arial" font-weight="bold" font-size="24" fill="var(--dash-success)">۹۸.۴٪</text>
+  </g>
+
+  <rect x="180" y="190" width="345" height="170" rx="10" fill="var(--dash-card)" class="slide-in" style="animation-delay: 0.7s;" />
+  
+  <path d="M200,330 Q250,280 300,310 T400,240 T500,220" 
+        fill="none" stroke="var(--dash-accent)" stroke-width="3" stroke-linecap="round" class="pulse-soft" />
+  
+  <circle cx="300" cy="310" r="4" fill="var(--dash-accent)" />
+  <circle cx="500" cy="220" r="4" fill="var(--dash-accent)" />
+
+  <g transform="translate(460, 240)" class="slide-in" style="animation-delay: 1s;">
+    <rect width="60" height="30" rx="8" fill="var(--dash-success)" />
+    <path d="M10,30 L15,40 L25,30 Z" fill="var(--dash-success)" />
+    <path d="M15,12 L45,12 M15,20 L35,20" stroke="white" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+</svg>

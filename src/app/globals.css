@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --background: 255 255 255;
+  --foreground: 23 23 23;
+}
+
+.dark {
+  --background: 6 19 54;
+  --foreground: 243 244 246;
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-vazirmatn), sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: all 0.5s ease;
+}
+
+html.dark body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
